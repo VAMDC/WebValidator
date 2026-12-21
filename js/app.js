@@ -999,13 +999,13 @@ $('btnBatchCSV').addEventListener('click', () => {
 // ---------- about ----------
 $('btnAbout').addEventListener('click', () =>
   message(
-    'VAMDC TAP Validator (web)',
-    'A browser port of the Java TAPValidator (github.com/VAMDC/VAMDC-TAP-Validator).\n\n' +
+    'VAMDC WebValidator',
+    'A browser port of the Java TAPValidator (github.com/VAMDC/VAMDC-TAP-Validator). Source: github.com/VAMDC/WebValidator\n\n' +
       'Documents are validated in the browser by libxml2 compiled to WebAssembly (xmllint-wasm), against the XSAMS schemas bundled with this page or any schema you configure. ' +
       'libxml2 does not check that IDREFs resolve, so dangling references (Xerces cvc-id.1) are checked separately.\n\n' +
       'Node and processor lists come from a snapshot of the VAMDC registry (via the StaticPortal project). ' +
-      'Queries go directly from your browser to the node; this needs the node to send CORS headers, which VAMDC NodeSoftware does for /sync. ' +
-      'Plain-http nodes can only be reached when this page itself is served over http (e.g. from localhost).',
+      'Queries go directly from your browser to the node; this needs the node to send CORS headers. NodeSoftware does so for /sync, and since 2026-12 also for capabilities, availability and error responses; older deployments fall back to the snapshot. ' +
+      'Plain-http nodes (other than localhost) can only be reached when this page itself is served over http, e.g. by running it locally with uv run serve.py.',
   ),
 );
 
@@ -1059,6 +1059,6 @@ function refreshDatalists() {
     if (i >= 0) $('nodeSelect').value = String(i);
     connect();
   }
-  if (location.protocol === 'https:') log('Page is served over https: plain-http nodes cannot be queried from here (mixed content).', 'w');
+  if (location.protocol === 'https:') log('Page is served over https: plain-http nodes cannot be queried from here (mixed content), except on localhost. For those, run it locally: see github.com/VAMDC/WebValidator.', 'w');
   if (location.protocol === 'file:') log('Opened from file://: module scripts and WebAssembly need a web server, e.g. "uv run serve.py" in the project folder.', 'e');
 })();

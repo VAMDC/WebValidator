@@ -18,14 +18,18 @@ export class NetError extends Error {
   }
 }
 
+// Browsers exempt loopback hosts from mixed-content blocking, so a node under
+// development stays reachable from the https-hosted page.
 function mixedContent(url) {
-  return location.protocol === 'https:' && url.startsWith('http:');
+  if (location.protocol !== 'https:' || !url.startsWith('http:')) return false;
+  const host = new URL(url).hostname;
+  return !(host === 'localhost' || host.endsWith('.localhost') || host === '[::1]' || /^127\./.test(host));
 }
 
 // fetch with a timeout for getting response headers; `signal` aborts everything
 async function fetchWithTimeout(url, { signal, connectTimeout, ...init } = {}) {
   if (mixedContent(url))
-    throw new NetError(`${url} is plain http and this page is served over https; the browser blocks such requests (mixed content). Run the validator from http://localhost instead.`, 'mixed');
+    throw new NetError(`${url} is plain http and this page is served over https; the browser blocks such requests (mixed content). Run the validator locally over http instead (uv run serve.py).`, 'mixed');
   const ctl = new AbortController();
   const timer = connectTimeout ? setTimeout(() => ctl.abort(new NetError(`No response from ${url} within ${connectTimeout} ms`, 'timeout')), connectTimeout) : null;
   const onAbort = () => ctl.abort(signal.reason);

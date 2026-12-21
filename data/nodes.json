@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T11:17Z",
+ "generated": "2026-12-21T11:51Z",
  "source": "https://raw.githubusercontent.com/VAMDC/StaticPortal/main/src/data/nodes.json",
  "nodes": [
   {
@@ -1970,10 +1970,10 @@
     "ivo://vamdc/xsams-views"
    ],
    "versionOfStandards": "12.07",
-   "versionOfSoftware": "dee6017",
+   "versionOfSoftware": "87c4aad",
    "capabilitiesURL": "https://vald.astro.uu.se/vamdc-all/tap/capabilities",
    "availabilityURL": "https://vald.astro.uu.se/vamdc-all/tap/availability",
-   "capsCORS": false
+   "capsCORS": true
   },
   {
    "ivoId": "ivo://vamdc/vald/uu/obs",
@@ -2135,10 +2135,10 @@
     "ivo://vamdc/xsams-views"
    ],
    "versionOfStandards": "12.07",
-   "versionOfSoftware": "dee6017",
+   "versionOfSoftware": "87c4aad",
    "capabilitiesURL": "https://vald.astro.uu.se/vamdc-obs/tap/capabilities",
    "availabilityURL": "https://vald.astro.uu.se/vamdc-obs/tap/availability",
-   "capsCORS": false
+   "capsCORS": true
   },
   {
    "ivoId": "ivo://vamdc/wadis/vamdc-tap",

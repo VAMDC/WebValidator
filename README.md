@@ -1,4 +1,6 @@
-# VAMDC TAP Validator (web)
+# VAMDC WebValidator
+
+**https://vamdc.github.io/WebValidator/**
 
 A static HTML + JS port of the Java [TAPValidator](https://github.com/VAMDC/VAMDC-TAP-Validator):
 query a VAMDC-TAP node (or open a file or URL), validate the returned XSAMS against the
@@ -6,6 +8,13 @@ schema, and browse the document with block locator, error list and search. No bu
 and no server-side code.
 
 ## Run
+
+Use the hosted page above for https nodes, local files, and a node under development on
+`localhost` (browsers exempt loopback addresses from mixed-content blocking; Chrome asks once
+for permission to access the local network).
+
+Plain-http nodes (23 of the 39 registered ones as of 2026-12) can't be reached from an https
+page. For those, run it locally over http:
 
 ```sh
 uv run serve.py          # http://localhost:8765/
@@ -15,9 +24,8 @@ Any static web server works, as long as it serves `.mjs` as JavaScript and `.was
 `application/wasm`. Opening `index.html` from `file://` does not work (ES modules and
 WebAssembly need http).
 
-Serve it over **http**, not https, if you need the plain-http nodes: browsers block http
-requests from an https page (mixed content). That currently applies to 23 of the 39
-registered nodes.
+The site is deployed by `.github/workflows/pages.yml` on every push to `main`. The same
+workflow runs weekly to refresh `data/*.json`, and commits only when something changed.
 
 ## What it does (and how it maps to the Java tool)
 
@@ -67,10 +75,10 @@ As of 2026-12:
 
 - `/sync` GET and HEAD responses from NodeSoftware have it (and HEAD exposes the
   `VAMDC-*` headers). So do the 204 "no data" responses.
-- `/capabilities` and `/availability` don't. That's why the app falls back to the snapshot in
-  `data/nodes.json`, and says so in the node status.
-- HTTP 400 error responses (`tapServerError`, e.g. for a malformed query) don't either. The
-  browser then reports a network failure instead of the node's error message.
+- `/capabilities`, `/availability` and HTTP 400 error responses have it from NodeSoftware
+  `32c83a00` on. Nodes deployed before that can't have their capabilities read live, so
+  the app falls back to the snapshot in `data/nodes.json` and says so in the node status.
+  Their error messages are hidden too: the browser reports a network failure instead.
 
 The VAMDC registry's SOAP interface has no CORS (and is currently restricted to obspm.fr),
 so the node and processor lists come from the

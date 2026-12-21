@@ -90,20 +90,23 @@ def probe(client, node):
     return entry
 
 
+def write_if_changed(path, key, items):
+    """Keep the old file (and its timestamp) when only the timestamp would change."""
+    if path.exists() and json.loads(path.read_text()).get(key) == items:
+        return
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    path.write_text(json.dumps({"generated": stamp, "source": SRC + path.name, key: items}, indent=1))
+
+
 def main():
     with httpx.Client(timeout=20, follow_redirects=True) as client:
         nodes = client.get(SRC + "nodes.json").json()
         consumers = client.get(SRC + "consumers.json").json()
         with ThreadPoolExecutor(16) as ex:
             entries = list(ex.map(lambda n: probe(client, n), nodes))
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     entries.sort(key=lambda e: e["title"].lower())
-    (OUT / "nodes.json").write_text(
-        json.dumps({"generated": stamp, "source": SRC + "nodes.json", "nodes": entries}, indent=1)
-    )
-    (OUT / "consumers.json").write_text(
-        json.dumps({"generated": stamp, "source": SRC + "consumers.json", "consumers": consumers}, indent=1)
-    )
+    write_if_changed(OUT / "nodes.json", "nodes", entries)
+    write_if_changed(OUT / "consumers.json", "consumers", consumers)
     ok = sum("capabilitiesURL" in e for e in entries)
     print(f"{len(entries)} nodes, {ok} with capabilities, {len(consumers)} consumers", file=sys.stderr)
     for e in entries:
