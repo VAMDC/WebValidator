@@ -81,6 +81,11 @@ def probe(client, node):
             caps = parse_caps(r.text)
         except Exception:
             continue
+        # Nodes often advertise a wrong accessURL (http behind a TLS proxy, internal
+        # hostnames); keep the registered one and record the advertised one.
+        advertised = caps.pop("tapURL", None)
+        if advertised and advertised.rstrip("/") != node["url"].rstrip("/"):
+            entry["advertisedTapURL"] = advertised
         entry.update({k: v for k, v in caps.items() if v})
         entry["capabilitiesURL"] = url
         entry["capsCORS"] = r.headers.get("access-control-allow-origin") is not None

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T11:51Z",
+ "generated": "2026-12-21T12:00Z",
  "source": "https://raw.githubusercontent.com/VAMDC/StaticPortal/main/src/data/nodes.json",
  "nodes": [
   {
@@ -312,7 +312,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-GeH4-lines",
    "title": "GeCaSDa: Gemane Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/gecasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/gecasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -325,6 +325,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/gecasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -429,7 +430,7 @@
   {
    "ivoId": "ivo://vamdc/ghosst",
    "title": "GhoSST",
-   "tapURL": "http://ghosst-archive.osug.fr/vamdc/tap/",
+   "tapURL": "https://vamdc:vamdcGhosst@ghosst-archive.osug.fr/vamdc/tap/",
    "restrictables": [
     "MethodCategory",
     "SpeciesID",
@@ -448,6 +449,7 @@
     "MoleculeQNv2",
     "MoleculeQNv3"
    ],
+   "advertisedTapURL": "http://ghosst-archive.osug.fr/vamdc/tap/",
    "returnables": [
     "MethodCategory",
     "MethodID",
@@ -532,7 +534,7 @@
   {
    "ivoId": "ivo://vamdc/hitran/vamdc-working",
    "title": "Hitran (VAMDC-TAP)",
-   "tapURL": "http://hitran.org/tap/",
+   "tapURL": "https://hitran.org/tap/",
    "restrictables": [
     "moleculechemicalname",
     "moleculestoichiometricformula",
@@ -542,6 +544,7 @@
     "radtranswavelength",
     "radtransprobabilitya"
    ],
+   "advertisedTapURL": "http://hitran.org/tap/",
    "returnables": [
     "XSAMSVersion",
     "SchemaLocation",
@@ -628,7 +631,7 @@
   {
    "ivoId": "ivo://vamdc/kida/vamdc-tap_12.07",
    "title": "KIDA: Kinetic Database for Astrochemistry - TAP service",
-   "tapURL": "http://oasu-vamdc-prod:80/tap/",
+   "tapURL": "https://vamdc.astrochem-tools.org/tap/",
    "restrictables": [
     "AtomSymbol",
     "Inchi",
@@ -641,6 +644,7 @@
     "MethodCategory",
     "SourceDOI"
    ],
+   "advertisedTapURL": "http://oasu-vamdc-prod:80/tap/",
    "returnables": [
     "NodeID",
     "AtomInchi",
@@ -721,7 +725,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-methane-lines",
    "title": "MeCaSDa - Methane Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/mecasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/mecasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -734,6 +738,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/mecasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -945,7 +950,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-RuO4-lines",
    "title": "RuCaSDa: Ruthenium tetroxide Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/rucasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/rucasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -958,6 +963,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/rucasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -1062,7 +1068,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-SF6-lines",
    "title": "SHeCaSDa - SF6 Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/shecasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/shecasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -1075,6 +1081,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/shecasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -1306,7 +1313,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-CF4-lines",
    "title": "TFMeCaSDa - CF4 Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/tfmecasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/tfmecasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -1319,6 +1326,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/tfmecasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -1423,7 +1431,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-SiF4-lines",
    "title": "TFSiCaSDa : Tetra-Fluoro Silane Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/tfsicasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/tfsicasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -1436,6 +1444,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/tfsicasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",
@@ -1696,7 +1705,7 @@
   {
    "ivoId": "ivo://vamdc/dijon-UF6-lines",
    "title": "UHeCaSDa : Uranium Hexafluoride Calculated Spectroscopic Database",
-   "tapURL": "https://vamdc.icb.cnrs.fr/uhecasda-12.07/",
+   "tapURL": "https://vamdc.icb.cnrs.fr/uhecasda-12.07/tap/",
    "restrictables": [
     "RadTransWavenumber",
     "RadTransWavelength",
@@ -1709,6 +1718,7 @@
     "StateEnergy",
     "EnvironmentTemperature"
    ],
+   "advertisedTapURL": "https://vamdc.icb.cnrs.fr/uhecasda-12.07/",
    "returnables": [
     "NodeID",
     "XSAMSVersion",

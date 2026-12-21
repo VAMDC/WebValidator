@@ -173,9 +173,15 @@ async function connect() {
         if (!tapURL) return;
       }
     }
-    if (node.caps?.tapURL) {
-      tapURL = node.caps.tapURL;
+    // live capabilities carry the node's advertised accessURL as tapURL; the snapshot keeps the registered one
+    const advertised = node.capsFrom === 'live' ? node.caps?.tapURL : node.caps?.advertisedTapURL;
+    const norm = (u) => (u || '').replace(/\/+$/, '');
+    if (advertised && !tapURL) {
+      tapURL = advertised;
       $('tapURL').value = tapURL;
+    } else if (advertised && norm(advertised) !== norm(tapURL)) {
+      node.advertisedMismatch = advertised;
+      log(`The capabilities advertise the TAP endpoint ${advertised}, not ${tapURL}; querying ${tapURL}. Clear the TAP field and reconnect to use the advertised one.`, 'w');
     }
   } else if (node.snapshot) {
     node.caps = node.snapshot;
@@ -231,6 +237,7 @@ function updateNodeInfo() {
     add('IVOA ID', n.snapshot?.ivoId);
     add('Standard', caps.versionOfStandards);
     add('Software', caps.versionOfSoftware);
+    if (n.advertisedMismatch) add('Advertised TAP', `${n.advertisedMismatch} (differs from the TAP URL in use)`);
     add('Caps from', n.capsFrom === 'snapshot' ? `snapshot ${S.nodesMeta?.generated || ''} (live endpoint not readable from the browser)` : 'live endpoint');
     add('Availability', n.availability ? (n.availability.error ? 'unknown (not readable)' : `${n.availability.available} ${n.availability.notes.join(' ')}`) : caps.availabilityURL ? '' : 'no endpoint declared');
     add('Returnables', caps.returnables?.length ? String(caps.returnables.length) : '');
@@ -267,6 +274,8 @@ function appendRestrictable(r) {
 }
 
 $('btnConnect').addEventListener('click', connect);
+// a new capabilities URL means the TAP endpoint has to be rediscovered
+$('capsURL').addEventListener('input', () => ($('tapURL').value = ''));
 for (const id of ['capsURL', 'tapURL'])
   $(id).addEventListener('keydown', (e) => {
     if (e.key === 'Enter') connect();
@@ -1047,10 +1056,11 @@ function refreshDatalists() {
 
 // ---------- init ----------
 (async function init() {
+  // read the hash before awaiting anything: connect() rewrites it if the user picks a node meanwhile
+  const p = new URLSearchParams(location.hash.slice(1));
   refreshDatalists();
   $('query').value = store.get('queries')[0] || "SELECT * WHERE AtomSymbol='Fe'";
   await loadNodeList();
-  const p = new URLSearchParams(location.hash.slice(1));
   if (p.get('q')) $('query').value = p.get('q');
   if (p.get('caps') || p.get('tap')) {
     $('capsURL').value = p.get('caps') || '';
