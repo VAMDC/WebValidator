@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAMDC TAP Validator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23245b8f'/%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="row source">
+    <label>Node <select id="nodeSelect"><option value="">— custom / none —</option></select></label>
+    <label class="grow">Capabilities <input id="capsURL" type="url" list="capsHistory" placeholder="http://localhost:8000/tap/capabilities" spellcheck="false"></label>
+    <label class="grow">TAP <input id="tapURL" type="url" placeholder="http://localhost:8000/tap/" spellcheck="false"></label>
+    <button id="btnConnect" title="Read capabilities and availability">Connect</button>
+    <span id="nodeStatus" class="pill">not connected</span>
+    <datalist id="capsHistory"></datalist>
+  </div>
+  <div class="row query">
+    <label class="grow">Query <input id="query" list="queryHistory" spellcheck="false" placeholder="SELECT * WHERE AtomSymbol='Fe'"></label>
+    <datalist id="queryHistory"></datalist>
+    <button id="btnPreview" title="HEAD request: show VAMDC-COUNT-* headers">Preview</button>
+    <button id="btnQuery" class="primary" title="Ctrl+Enter">Query</button>
+    <button id="btnStop" disabled>Stop</button>
+    <span id="progress"></span>
+  </div>
+  <nav class="row toolbar">
+    <button id="btnOpen" title="Ctrl+O">Open file…</button>
+    <button id="btnOpenURL">Open URL…</button>
+    <button id="btnReload" title="Ctrl+R">Reload</button>
+    <button id="btnSave" title="Ctrl+S">Save XSAMS</button>
+    <button id="btnReport">Save report</button>
+    <span class="sep"></span>
+    <button id="btnFind" title="Ctrl+F, F3 for next">Find</button>
+    <button id="btnBatch">Batch…</button>
+    <button id="btnProcessors">Processors…</button>
+    <button id="btnSettings">Settings…</button>
+    <button id="btnAbout">About</button>
+    <input id="fileInput" type="file" accept=".xml,.xsams,text/xml,application/xml" hidden>
+  </nav>
+</header>
+
+<main>
+  <aside id="sidebar">
+    <section id="nodeInfo" hidden>
+      <h3>Node</h3>
+      <dl id="nodeInfoList"></dl>
+    </section>
+    <section>
+      <h3>Restrictables <small>click to append</small></h3>
+      <input id="restrFilter" type="search" placeholder="filter" spellcheck="false">
+      <ul id="restrictables" class="list"></ul>
+    </section>
+    <section>
+      <h3>Sample queries</h3>
+      <ul id="sampleQueries" class="list"></ul>
+    </section>
+    <section>
+      <h3>Blocks</h3>
+      <table id="locator"></table>
+    </section>
+  </aside>
+
+  <div id="center">
+    <div id="findBar" hidden>
+      <input id="findText" type="search" placeholder="find in document" spellcheck="false">
+      <button id="btnFindNext">Next</button>
+      <label><input id="findCase" type="checkbox"> ignore case</label>
+      <span id="findStatus"></span>
+      <button id="btnFindClose" class="x" title="Esc">×</button>
+    </div>
+    <div id="viewer"><div id="dropHint">Run a query, open a file, or drop an XSAMS file here.</div></div>
+    <div id="splitter"></div>
+    <div id="bottom">
+      <div class="tabs">
+        <button data-tab="errors" class="active">Validation errors <span id="errCount" class="badge"></span></button>
+        <button data-tab="log">Log</button>
+      </div>
+      <div id="tab-errors" class="tab">
+        <table id="errors"><thead><tr><th>Line</th><th>Element</th><th>Message</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div id="tab-log" class="tab" hidden><pre id="log"></pre></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span id="docStatus">No document</span>
+  <span id="sourceStatus"></span>
+</footer>
+
+<dialog id="dlgSettings">
+  <form method="dialog">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Schemas</legend>
+      <p class="hint">Documents are validated against the schema mapped to their root element's namespace. Any URL that serves the main XSD works (bundled copies, raw.githubusercontent.com, a local folder you pick below); includes and imports are followed.</p>
+      <table id="schemaTable"><thead><tr><th>Namespace</th><th>Main XSD URL</th><th></th></tr></thead><tbody></tbody></table>
+      <button type="button" id="btnAddSchema">Add namespace</button>
+      <label>No-namespace schema URL <input id="setNoNs" type="text" spellcheck="false" placeholder="(none: only check well-formedness)"></label>
+      <label>Schema folder from disk <input id="schemaFolder" type="file" webkitdirectory multiple></label>
+      <p class="hint" id="schemaFolderInfo"></p>
+    </fieldset>
+    <fieldset>
+      <legend>Network</legend>
+      <label>TAP URL suffix <small>(expert)</small> <input id="setSuffix" type="text" spellcheck="false"></label>
+      <label>Connect timeout, ms <input id="setConnTimeout" type="number" min="0" step="500"></label>
+      <label>Data timeout, ms <input id="setDataTimeout" type="number" min="0" step="1000"></label>
+      <label>Node list URL <input id="setNodesURL" type="text" spellcheck="false"></label>
+      <label>Processor list URL <input id="setConsumersURL" type="text" spellcheck="false"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Document</legend>
+      <label class="check"><input id="setPretty" type="checkbox"> Pretty-print input (reformat XML before validating and display)</label>
+    </fieldset>
+    <menu>
+      <button type="button" id="btnSettingsDefaults">Defaults</button>
+      <span class="grow"></span>
+      <button value="cancel">Cancel</button>
+      <button value="save" class="primary" id="btnSettingsSave">Save</button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="dlgProcessors">
+  <form method="dialog">
+    <h2>XSAMS processors</h2>
+    <p class="hint" id="procInfo"></p>
+    <div class="scroll"><table id="procTable"><thead><tr><th></th><th>Title</th><th>IVOA ID</th><th>Service</th></tr></thead><tbody></tbody></table></div>
+    <menu>
+      <button type="button" id="btnProcCopy" title="Copy as processors=ivo://…#ivo://…">Copy selected</button>
+      <button type="button" id="btnProcCSV">Save as CSV</button>
+      <button type="button" id="btnProcSend" title="POST the current document URL to the selected processor">Send document to processor</button>
+      <span class="grow"></span>
+      <button value="close">Close</button>
+    </menu>
+  </form>
+</dialog>
+
+<dialog id="dlgBatch">
+  <form method="dialog">
+    <h2>Batch queries</h2>
+    <p class="hint">One query per line, run in sequence against the connected node, as the command-line validator did. Documents are not kept; reports are.</p>
+    <textarea id="batchQueries" rows="6" spellcheck="false"></textarea>
+    <menu>
+      <button type="button" id="btnBatchSamples">Use sample queries</button>
+      <button type="button" id="btnBatchRun" class="primary">Run</button>
+      <button type="button" id="btnBatchStop" disabled>Stop</button>
+      <button type="button" id="btnBatchCSV">Summary CSV</button>
+      <span class="grow"></span>
+      <button value="close">Close</button>
+    </menu>
+    <div class="scroll"><table id="batchTable"><thead><tr><th>#</th><th>Query</th><th>Result</th><th>Size</th><th>Lines</th><th>Errors</th><th>Time</th><th></th></tr></thead><tbody></tbody></table></div>
+  </form>
+</dialog>
+
+<dialog id="dlgMessage">
+  <form method="dialog">
+    <h2 id="msgTitle"></h2>
+    <div id="msgBody"></div>
+    <menu><span class="grow"></span><button value="ok" class="primary">OK</button></menu>
+  </form>
+</dialog>
+</body>
+</html>

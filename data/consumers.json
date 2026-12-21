@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-21T11:17Z",
+ "source": "https://raw.githubusercontent.com/VAMDC/StaticPortal/main/src/data/consumers.json",
+ "consumers": [
+  {
+   "id": "atomicxsams2html",
+   "name": "Atomic spectroscopy XSAMS to HTML",
+   "description": "XSAMS processor displaying atomic data in a xsams file as an html array.\nThe generated page provide ",
+   "url": "https://xsamsconsumers.vamdc.eu/applyXSL/atomicxsams2html/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "collisions2html",
+   "name": "Basecol data XSAMS to HTML",
+   "description": "The collisions2html converts a XSAMS file containing Basecol collisional data into a HTML file.",
+   "url": "https://xsamsconsumers.vamdc.eu/applyXSL/collisions2html/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "XSAMS-bibtex",
+   "name": "BibTeX from XSAMS",
+   "description": "A web-application to extract a bibliography from an XSAMS document and to render it in BibTeX.",
+   "url": "http://vamdc.ast.cam.ac.uk/xsams-bibtex/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "molecularspectroscopyxsams2html",
+   "name": "Molecular spectroscopy XSAMS to HTML",
+   "description": "XSAMS processor converting a XSAMS file containing molecular spectroscopy data into a HTML file",
+   "url": "https://xsamsconsumers.vamdc.eu/applyXSL/molecularxsams2html/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "xsams-views",
+   "name": "Table views of XSAMS",
+   "description": "General views of data in XSAMS format. The display is tabular and textual. Initial display is a list",
+   "url": "http://vamdc2.ast.cam.ac.uk:8080/xsams-views/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "xsams-mux",
+   "name": "XSAMS multiplexor",
+   "description": "The multiplexor combines two or more XSAMS documents into one. The output is the union of inputs. No",
+   "url": "http://vamdc.ast.cam.ac.uk/xsams-mux/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "xsams2hitran",
+   "name": "XSAMS to Hitran",
+   "description": "XSAMS processor converting a XSAMS file into a Hitran formatted file",
+   "url": "http://xsams-processors.obspm.fr/hitran-processor/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  },
+  {
+   "id": "xsams2sme",
+   "name": "Xsams2SME",
+   "description": "XSAMS processor that converts XML document into the CSV-format wanted by Spectroscopy Made Easy (SME",
+   "url": "https://xsamsconsumers.vamdc.eu/applyXSL/xsams2sme/service",
+   "outputType": "text/html",
+   "dataTypes": [
+    "atoms",
+    "molecules",
+    "radiative",
+    "collisions"
+   ]
+  }
+ ]
+}
