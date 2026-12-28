@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:00Z",
+ "generated": "2026-12-28T13:01Z",
  "source": "https://raw.githubusercontent.com/VAMDC/StaticPortal/main/src/data/nodes.json",
  "nodes": [
   {
@@ -1560,7 +1560,9 @@
     "MoleculeStateID",
     "MoleculeStoichiometricFormula",
     "MoleculeNormalModeHarmonicFrequency",
-    "MoleculeNormalModeIntensity"
+    "MoleculeNormalModeIntensity",
+    "MethodID",
+    "SearchScope"
    ],
    "returnables": [
     "NodeID",
@@ -1593,8 +1595,8 @@
     "MoleculeStructureMethod",
     "MoleculeStructureSourceRef",
     "MoleculeNormalModes",
-    "MoleculeNormalModesMethod",
-    "MoleculeNormalModesRef",
+    "MoleculeNormalModeMethod",
+    "MoleculeNormalModeRef",
     "MoleculeNormalModeElectronicState",
     "MoleculeNormalModePointGroupSymmetry",
     "MoleculeNormalModeID",
@@ -1672,10 +1674,10 @@
     "select * where MoleculeStateID = 4695"
    ],
    "versionOfStandards": "12.07",
-   "versionOfSoftware": "NodeSoftware master dee60175 + oacagliari-2026",
+   "versionOfSoftware": "NodeSoftware master eb9425de",
    "capabilitiesURL": "http://vamdc-pah.oa-cagliari.inaf.it/tap/capabilities",
    "availabilityURL": "http://vamdc-pah.oa-cagliari.inaf.it/tap/availability",
-   "capsCORS": false
+   "capsCORS": true
   },
   {
    "ivoId": "ivo://vamdc/TIPbase/tap-xsams",
@@ -1980,7 +1982,7 @@
     "ivo://vamdc/xsams-views"
    ],
    "versionOfStandards": "12.07",
-   "versionOfSoftware": "87c4aad",
+   "versionOfSoftware": "eb9425d",
    "capabilitiesURL": "https://vald.astro.uu.se/vamdc-all/tap/capabilities",
    "availabilityURL": "https://vald.astro.uu.se/vamdc-all/tap/availability",
    "capsCORS": true
@@ -2145,7 +2147,7 @@
     "ivo://vamdc/xsams-views"
    ],
    "versionOfStandards": "12.07",
-   "versionOfSoftware": "87c4aad",
+   "versionOfSoftware": "eb9425d",
    "capabilitiesURL": "https://vald.astro.uu.se/vamdc-obs/tap/capabilities",
    "availabilityURL": "https://vald.astro.uu.se/vamdc-obs/tap/availability",
    "capsCORS": true
